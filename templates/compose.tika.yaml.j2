@@ -1,0 +1,12 @@
+{{ ansible_managed | ansible.builtin.comment }}
+---
+services:
+  tika:
+    image: {{ paperless_ngx_docker_tika_image }}
+    container_name: paperless-ngx-tika
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "10"

@@ -1,0 +1,83 @@
+---
+- name: Create paperless-ngx directory
+  ansible.builtin.file:
+    path: "{{ paperless_ngx_docker_path }}"
+    owner: "{{ paperless_ngx_docker_owner }}"
+    group: "{{ paperless_ngx_docker_group }}"
+    mode: "0755"
+    state: directory
+
+- name: Configure paperless-ngx environment
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ paperless_ngx_docker_path }}/.env"
+    owner: "{{ paperless_ngx_docker_owner }}"
+    group: "{{ paperless_ngx_docker_group }}"
+    mode: "0640"
+  no_log: true
+  notify: restart paperless-ngx
+
+- name: Configure paperless-ngx postgresql database
+  ansible.builtin.template:
+    src: compose.postgres.yaml.j2
+    dest: "{{ paperless_ngx_docker_path }}/compose.postgres.yaml"
+    owner: "{{ paperless_ngx_docker_owner }}"
+    group: "{{ paperless_ngx_docker_group }}"
+    mode: "0640"
+  no_log: true
+  notify: restart paperless-ngx
+  when: paperless_ngx_docker_postgres_enabled
+
+- name: Configure paperless-ngx gotenberg service
+  ansible.builtin.template:
+    src: compose.gotenberg.yaml.j2
+    dest: "{{ paperless_ngx_docker_path }}/compose.gotenberg.yaml"
+    owner: "{{ paperless_ngx_docker_owner }}"
+    group: "{{ paperless_ngx_docker_group }}"
+    mode: "0640"
+  notify: restart paperless-ngx
+  when: paperless_ngx_docker_gotenberg_enabled
+
+- name: Configure paperless-ngx tika service
+  ansible.builtin.template:
+    src: compose.tika.yaml.j2
+    dest: "{{ paperless_ngx_docker_path }}/compose.tika.yaml"
+    owner: "{{ paperless_ngx_docker_owner }}"
+    group: "{{ paperless_ngx_docker_group }}"
+    mode: "0640"
+  notify: restart paperless-ngx
+  when: paperless_ngx_docker_tika_enabled
+
+- name: Configure paperless-ngx compose project
+  ansible.builtin.template:
+    src: compose.yaml.j2
+    dest: "{{ paperless_ngx_docker_path }}/compose.yaml"
+    owner: "{{ paperless_ngx_docker_owner }}"
+    group: "{{ paperless_ngx_docker_group }}"
+    mode: "0640"
+    lstrip_blocks: true
+  notify: restart paperless-ngx
+
+- name: Validate paperless-ngx compose project
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - config
+      - --quiet
+    chdir: "{{ paperless_ngx_docker_path }}"
+  changed_when: false
+
+- name: Start paperless-ngx compose project
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - --ansi=never
+      - --progress=plain
+      - up
+      - --detach
+      - --no-recreate
+    chdir: "{{ paperless_ngx_docker_path }}"
+  register: _paperless_ngx_docker_up
+  changed_when: _paperless_ngx_docker_up.stderr is search('Started')

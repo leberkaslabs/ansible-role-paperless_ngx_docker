@@ -1,0 +1,13 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Check that the Paperless-ngx web interface responds
+      ansible.builtin.uri:
+        url: http://localhost:8000/accounts/login/
+      register: _paperless_ngx_docker_login
+      until: _paperless_ngx_docker_login.status == 200
+      retries: 60
+      delay: 5

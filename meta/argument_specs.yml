@@ -1,0 +1,81 @@
+---
+argument_specs:
+  main:
+    author: Niclas Spreng
+    description: Setup Paperless-ngx with Docker Compose.
+    short_description: paperless_ngx_docker
+    options:
+      paperless_ngx_docker_path:
+        description: Directory path for Paperless-ngx deployment.
+        type: path
+      paperless_ngx_docker_owner:
+        description: Owner of the Compose files.
+        type: str
+      paperless_ngx_docker_group:
+        description: Group of the Compose files.
+        type: str
+      paperless_ngx_docker_image:
+        description: Paperless-ngx container image.
+        type: str
+      paperless_ngx_docker_valkey_image:
+        description: Valkey container image.
+        type: str
+      paperless_ngx_docker_host:
+        description: Host address of Paperless-ngx.
+        type: str
+      paperless_ngx_docker_port:
+        description: Host port the Paperless-ngx.
+        type: int
+      paperless_ngx_docker_url:
+        description: Public URL of Paperless-ngx.
+        type: str
+      paperless_ngx_docker_consume_path:
+        description: Host directory Paperless-ngx consumes new documents from.
+        type: path
+      paperless_ngx_docker_media_path:
+        description: Host directory for the stored documents.
+        type: path
+      paperless_ngx_docker_export_path:
+        description: Host directory for the document exporter.
+        type: path
+      paperless_ngx_docker_uid:
+        description: UID Paperless-ngx runs as.
+        type: int
+      paperless_ngx_docker_gid:
+        description: GID Paperless-ngx runs as.
+        type: int
+      paperless_ngx_docker_consumer_polling:
+        description: Seconds between checks of the consume path for new files.
+        type: int
+      paperless_ngx_docker_secret_key:
+        description: Secret key used for encryption. Paperless-ngx does not start without it.
+        type: str
+        required: true
+        no_log: true
+      paperless_ngx_docker_time_zone:
+        description: Time zone of Paperless-ngx.
+        type: str
+      paperless_ngx_docker_ocr_language:
+        description: OCR languages in Tesseract format.
+        type: str
+      paperless_ngx_docker_postgres_enabled:
+        description: Enable PostgreSQL.
+        type: bool
+      paperless_ngx_docker_postgres_image:
+        description: PostgreSQL container image.
+        type: str
+      paperless_ngx_docker_postgres_password:
+        description: Password of the PostgreSQL user.
+        type: str
+      paperless_ngx_docker_gotenberg_enabled:
+        description: Enable Gotenberg.
+        type: bool
+      paperless_ngx_docker_gotenberg_image:
+        description: Gotenberg container image.
+        type: str
+      paperless_ngx_docker_tika_enabled:
+        description: Enable Apache Tika.
+        type: bool
+      paperless_ngx_docker_tika_image:
+        description: Apache Tika container image.
+        type: str

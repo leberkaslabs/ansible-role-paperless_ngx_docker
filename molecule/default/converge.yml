@@ -1,0 +1,21 @@
+---
+- name: Converge
+  hosts: all
+  gather_facts: true
+
+  pre_tasks:
+    - name: Update cache (Debian)
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 600
+      when: ansible_facts.os_family == "Debian"
+
+  roles:
+    - role: leberkaslabs.paperless_ngx_docker
+      vars:
+        paperless_ngx_docker_host: 127.0.0.1
+        paperless_ngx_docker_url: http://localhost:8000
+        paperless_ngx_docker_secret_key: molecule-secret-key
+        paperless_ngx_docker_postgres_enabled: true
+        paperless_ngx_docker_gotenberg_enabled: true
+        paperless_ngx_docker_tika_enabled: true

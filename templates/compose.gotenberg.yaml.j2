@@ -1,0 +1,16 @@
+{{ ansible_managed | ansible.builtin.comment }}
+---
+services:
+  gotenberg:
+    image: {{ paperless_ngx_docker_gotenberg_image }}
+    container_name: paperless-ngx-gotenberg
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "10"
+    command:
+      - gotenberg
+      - --chromium-disable-javascript=true
+      - --chromium-allow-list=file:///tmp/.*
