@@ -67,6 +67,9 @@ argument_specs:
       paperless_ngx_docker_postgres_password:
         description: Password of the PostgreSQL user.
         type: str
+      paperless_ngx_docker_postgres_pgdata:
+        description: Container path of the PostgreSQL data directory.
+        type: str
       paperless_ngx_docker_gotenberg_enabled:
         description: Enable Gotenberg.
         type: bool

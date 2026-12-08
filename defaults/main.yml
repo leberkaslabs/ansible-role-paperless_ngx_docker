@@ -4,6 +4,7 @@ paperless_ngx_docker_owner: root
 paperless_ngx_docker_group: root
 
 paperless_ngx_docker_image: ghcr.io/paperless-ngx/paperless-ngx:latest
+
 # Valkey as message broker for Paperless-ngx.
 paperless_ngx_docker_valkey_image: docker.io/valkey/valkey:8
 
@@ -23,12 +24,18 @@ paperless_ngx_docker_gid: 1000
 # Needed for network shares. 0 detects new files instantly but only works locally.
 paperless_ngx_docker_consumer_polling: 0
 paperless_ngx_docker_ocr_language: deu
+paperless_ngx_docker_secret_key: paperless
 paperless_ngx_docker_time_zone: Europe/Berlin
 
 # PostgreSQL database instead of the built-in SQLite.
 paperless_ngx_docker_postgres_enabled: false
-paperless_ngx_docker_postgres_image: docker.io/library/postgres:17
+paperless_ngx_docker_postgres_image: docker.io/library/postgres:18
 paperless_ngx_docker_postgres_password: paperless
+# Path inside the container where the PostgreSQL data directory is mounted.
+# PostgreSQL 17 and older: /var/lib/postgresql/data
+# PostgreSQL 18 and newer: /var/lib/postgresql
+# FIXME: Remove this variable and use /var/lib/postgresql once PostgreSQL 17 is no longer supported.
+paperless_ngx_docker_postgres_pgdata: /var/lib/postgresql
 
 # Gotenberg to convert Office documents and emails to PDF.
 paperless_ngx_docker_gotenberg_enabled: false

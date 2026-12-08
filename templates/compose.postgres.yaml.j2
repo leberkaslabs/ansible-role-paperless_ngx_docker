@@ -15,4 +15,4 @@ services:
       POSTGRES_USER: paperless
       POSTGRES_PASSWORD: "{{ paperless_ngx_docker_postgres_password }}"
     volumes:
-      - {{ paperless_ngx_docker_path }}/postgres:/var/lib/postgresql/data:rw
+      - {{ paperless_ngx_docker_path }}/postgres:{{ paperless_ngx_docker_postgres_pgdata }}:rw
